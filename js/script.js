@@ -1,13 +1,24 @@
 score = 0;
 cross = true;
 
-audio = new Audio("music.mp3");
-audiogo = new Audio("gameover.mp3");
-setTimeout(() => {
-  audio.play();
-}, 1000);
+const backgroundMusic = new Audio("../assets/music.mp3");
+const audioGameOver = new Audio("../assets/gameover.mp3");
+backgroundMusic.loop = true;
+backgroundMusic.volume = 0.5;
+
+let musicStarted = false; // Add this flag
+
 document.onkeydown = function (e) {
   console.log("Key code is: ", e.keyCode);
+
+  // Start music only on first keypress
+  if (!musicStarted) {
+    backgroundMusic.play().catch((err) => {
+      // Silently catch any autoplay errors
+    });
+    musicStarted = true;
+  }
+
   if (e.keyCode == 38) {
     dino = document.querySelector(".dino");
     dino.classList.add("animateDino");
@@ -52,10 +63,10 @@ setInterval(() => {
   if (offsetX < 73 && offsetY < 52) {
     gameOver.innerHTML = "Game Over - Reload to Play Again";
     obstacle.classList.remove("obstacleAni");
-    audiogo.play();
+    audioGameOver.play();
     setTimeout(() => {
-      audiogo.pause();
-      audio.pause();
+      audioGameOver.pause();
+      backgroundMusic.pause();
     }, 1000);
   } else if (offsetX < 145 && cross) {
     score += 1;
@@ -64,16 +75,35 @@ setInterval(() => {
     setTimeout(() => {
       cross = true;
     }, 1000);
+
+    // Change dragon class based on score
+    if (score == 10) {
+      obstacle.classList.remove("obstacleAni");
+      obstacle.classList.remove("obstacle1");
+      obstacle.classList.add("obstacle2");
+      void obstacle.offsetWidth; // Force reflow
+      obstacle.classList.add("obstacleAni");
+    } else if (score == 20) {
+      obstacle.classList.remove("obstacleAni");
+      obstacle.classList.remove("obstacle2");
+      obstacle.classList.add("obstacle3");
+      void obstacle.offsetWidth; // Force reflow
+      obstacle.classList.add("obstacleAni");
+    }
+
+    // Change speed only after dragon completes current cycle
+    aniDur = parseFloat(
+      window
+        .getComputedStyle(obstacle, null)
+        .getPropertyValue("animation-duration")
+    );
+    newDur = aniDur - 0.1;
+
+    // Wait for current animation to finish before applying new speed
     setTimeout(() => {
-      aniDur = parseFloat(
-        window
-          .getComputedStyle(obstacle, null)
-          .getPropertyValue("animation-duration")
-      );
-      newDur = aniDur - 0.1;
       obstacle.style.animationDuration = newDur + "s";
       console.log("New animation duration: ", newDur);
-    }, 500);
+    }, aniDur * 1000);
   }
 }, 10);
 
