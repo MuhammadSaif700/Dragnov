@@ -1,9 +1,18 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Draganov</title>
+    <meta
+      name="description"
+      content="Draganov Adventures - An exciting dinosaur jumping game. Help the dino avoid dragons and achieve the highest score!"
+    />
+    <meta
+      name="keywords"
+      content="draganov, dino game, jumping game, browser game"
+    />
+    <meta name="author" content="Muhammad Saif" />
+    <title>Draganov Adventures - Dino Game</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300&display=swap"
       rel="stylesheet"
@@ -15,9 +24,13 @@
   <body>
     <div class="gameContainer">
       <div class="gameOver">Welcome to Draganov Adventures</div>
-      <div class="dino"></div>
-      <div id="scoreCont">Your Score: 0</div>
-      <div class="obstacle obstacle1 obstacleAni"></div>
+      <div class="dino" role="img" aria-label="Dinosaur character"></div>
+      <div id="scoreCont" aria-live="polite">Your Score: 0</div>
+      <div
+        class="obstacle obstacle1 obstacleAni"
+        role="img"
+        aria-label="Dragon obstacle"
+      ></div>
     </div>
   </body>
 </html>

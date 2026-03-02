@@ -6,7 +6,7 @@ const audioGameOver = new Audio("../assets/gameover.mp3");
 backgroundMusic.loop = true;
 backgroundMusic.volume = 0.5;
 
-let musicStarted = false; // Add this flag
+let musicStarted = false;
 
 document.onkeydown = function (e) {
   console.log("Key code is: ", e.keyCode);
