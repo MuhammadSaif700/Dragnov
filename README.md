@@ -1,6 +1,6 @@
 # SnakeMania Game
 
-An adventure game in which the dino has to jump over the dragon to score maximume more .
+An adventure game in which the dino has to jump over the dragon to score maximume more. New hurdles comes with time.
 
 ## ✨ Features
 
